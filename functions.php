@@ -6,84 +6,150 @@
  * @since   4.4.0   Require PHP 7.4
  * @since   4.0.0
  */
-namespace org\lecklider\charles\wordpress\wp_fail2ban;
 
-defined('ABSPATH') or exit;
+namespace    WP_fail2ban\Plugin;
 
-require_once __DIR__.'/lib/constants.php'; // @wpf2b exclude[lite]
-require_once __DIR__.'/lib/convert-data.php'; // @wpf2b exclude[lite]
+use          WP_fail2ban\Plugin\lib\exceptions\ProgramException;
 
-require_once __DIR__.'/lib/activation.php';
+defined('ABSPATH') or exit; // @codeCoverageIgnore
+
 require_once __DIR__.'/lib/compat.php';
-require_once __DIR__.'/lib/hashes.php';
-require_once __DIR__.'/lib/ip.php';
-require_once __DIR__.'/lib/loader.php';
-require_once __DIR__.'/lib/site-health.php';
-require_once __DIR__.'/lib/syslog.php';
-require_once __DIR__.'/lib/update.php';
-
-require_once __DIR__.'/core.php';
-require_once __DIR__.'/feature/comments.php';
-require_once __DIR__.'/feature/password.php';
-require_once __DIR__.'/feature/plugins.php';
-require_once __DIR__.'/feature/spam.php';
-require_once __DIR__.'/feature/user-enum.php';
-require_once __DIR__.'/feature/user.php';
-require_once __DIR__.'/feature/xmlrpc.php';
 
 /**
- * Helper.
+ * Compare versions properly
  *
- * @since  5.1.0        Add $lookupValue
- * @since  4.3.2.2      Don't pass by reference
- * @since  4.3.0
+ * version_compare() is broken for 4-part versions in PHP/8.0.
  *
- * @param  mixed        $key
- * @param  array        $ary
- * @param  bool         $lookupValue    If false shortcut to null return, otherwise check array.
- * @return mixed|null   Array value if present, null otherwise.
+ * @since  5.1.0.4
+ *
+ * @param  string   $verA   SemVer version A
+ * @param  string   $verB   SemVer version B
+ *
+ * @return int<-1,1>
  */
-function array_value($key, array $ary, bool $lookupValue = true)
+function compare_versions(string $verA, string $verB): int
 {
-    return ($lookupValue && array_key_exists($key, $ary))
-        ? $ary[$key]
-        : null;
-}
+    $aa = explode('-', $verA, 2);
+    $bb = explode('-', $verB, 2);
 
-/**
- * Graceful immediate exit
- *
- * @since  4.4.0    Add return type
- * @since  4.3.0    Remove JSON support
- * @since  4.0.5    Add JSON support
- * @since  3.5.0    Refactored for unit testing
- *
- * @SuppressWarnings(PHPMD.ExitExpression)
- */
-function bail(): bool
-{
-    if (false === apply_filters(__FUNCTION__, true)) {
-        return false; // @codeCoverageIgnore
-    }
+    $a = explode('.', $aa[0]);
+    $b = explode('.', $bb[0]);
 
-    $execution_method = '\wp_die';
+    for ($i = 0; $i < count($a); $i++) {
+        if (!isset($b[$i])) { // verA has more parts than verB
+            return 1;
 
-    /**
-     * @since 4.3.1
-     */
-    if (defined('XMLRPC_REQUEST') && XMLRPC_REQUEST) {
-        global $wp_xmlrpc_server;
+        } elseif ($a[$i] === $b[$i]) { // same - check the next part
+            continue;
 
-        /**
-         * If the XML-RPC server doesn't exist the headers aren't set - work around
-         */
-        if (!is_object($wp_xmlrpc_server)) {
-            $execution_method = '\_default_wp_die_handler';
+        } else {
+            return $a[$i] <=> $b[$i];
         }
     }
 
-    $execution_method('Forbidden', 'Forbidden', ['exit' => !defined('PHPUNIT_COMPOSER_INSTALL'), 'response' => 403]);
+    if (count($a) < count($b)) { // matches so far, more parts is newer
+        return -1;
 
-    return false; // for testing
+    } elseif (count($aa) > count($bb)) {
+        return -1;
+
+    } elseif (count($bb) > count($aa)) {
+        return 1;
+
+    } elseif (2 === count($aa)) {
+        return strcasecmp($aa[1], $bb[1]);
+
+    } else {
+        return 0;
+    }
 }
 
+/**
+ * Helper. Get value of constant.
+ *
+ * Exists for 2 reasons:
+ * 1) PHP8 throws Error if constant undefined; null is more useful for WPf2b.
+ * 2) Workaround for a PHPStan bug.
+ *
+ * @since  6.0.0
+ *
+ * @param  string   $constant       Name of the constant to get.
+ * @param  bool     $skip_check     Skip checking if constant is defined,
+ *                                  i.e. the caller has already checked.
+ * @throws void
+ * @return mixed|null
+ */
+function constant_value(string $constant, bool $skip_check = false)
+{
+    try {
+        return ($skip_check || defined($constant))
+            ? constant($constant)
+            : null;
+    } catch (\Error $e) {
+        // no idea how we could get here....
+        return null;
+    }
+}
+
+/**
+ * Helper. Replace use of empty() for values that may be array or string.
+ *
+ * @since  6.0.0
+ *
+ * @param  array<mixed>|string $array_or_string
+ * @throws void
+ * @return bool
+ */
+function is_empty_array_or_string($array_or_string): bool
+{
+    if (is_array($array_or_string)) {
+        return (0 === count($array_or_string));
+
+    } elseif (is_string($array_or_string)) {
+        return (0 === strlen($array_or_string));
+
+    } else {
+        return false;
+    }
+}
+
+/**
+ * Common handler for the impossible and/or irrecoverable.
+ *
+ * @since  6.0.0
+ *
+ * @param  ProgramException $e
+ * @throws void
+ * @return void
+ */
+function handle_program_exception(ProgramException $e): void
+{
+    if (is_admin()) {
+        wp_die($e->getMessage(), 'WP fail2ban - Internal Program Error');
+    } else {
+        error_log($e->getMessage());
+    }
+}
+
+/**
+ * Check if the current site is compatible with Premium
+ *
+ * @since  5.5.0
+ *
+ * @throws void
+ * @return bool
+ */
+function is_premium_compatible(): bool
+{
+    // PHP >= 8.1
+    if (version_compare(PHP_VERSION, '8.1', '<')) {
+        return false;
+    }
+
+    // WordPress >= 6.3
+    if (version_compare(get_bloginfo('version'), '6.3', '<')) {
+        return false;
+    }
+
+    return true;
+}

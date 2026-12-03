@@ -2,20 +2,23 @@
 /*
  * Plugin Name: WP fail2ban
  * Plugin URI: https://wp-fail2ban.com/
- * Description: Write a myriad of WordPress events to syslog for integration with fail2ban.
+ * Description: WP fail2ban logs WordPress security events for fail2ban, enabling firewall protection against brute-force attacks, user enumeration, and other abuse.
  * Text Domain: wp-fail2ban
- * Version: 5.3.4
+ * Version: 6.3.0
  * Author: Charles Lecklider
  * Author URI: https://invis.net/
  * License: GPLv3
  * SPDX-License-Identifier: GPL-3.0
- * Requires PHP: 7.4
+ * Requires at least: 5.9
+ * Requires PHP: 8.1
  * Network: true
  *
-   */
+ * @fs_ignore /lib/, /premium/, /vendor/
+ * @fs_premium_only /premium/, /Rest/, /filters.d/wordpress-wpf2b-waf.conf, /vendor/autoload.php, /vendor/composer/, /vendor/geoip2/, /vendor/greenlion/, /vendor/maxmind/, /vendor/maxmind-db/
+ */
 
 /*
- *  Copyright 2012-23  Charles Lecklider  (email : wordpress@invis.net)
+ *  Copyright 2011-  Charles Lecklider  (email : wordpress@invis.net)
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -37,7 +40,8 @@
  *  versions must be plainly marked as such, and must not be
  *  misrepresented as being the original software. This notice may
  *  not be removed or altered from any source distribution. See
- *  <https://wp-fail2ban.com/license/> for more information.
+ *  <https://src.wp-fail2ban.com/licences/gpl-3-section-7-restrictions/>
+ *  for more information.
  */
 
 /**
@@ -45,14 +49,16 @@
  *
  * @package wp-fail2ban
  */
-namespace org\lecklider\charles\wordpress\wp_fail2ban;
+
+namespace WP_fail2ban\Plugin;
 
 // @codeCoverageIgnoreStart
 
 defined('ABSPATH') or exit;
 
 require_once __DIR__.'/constants.php';
+require_once __DIR__.'/vendor/autoload.php';
+require_once __DIR__.'/functions.php';
 require_once __DIR__.'/freemius.php';
 
 // @codeCoverageIgnoreEnd
-

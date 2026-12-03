@@ -7,30 +7,34 @@
  * @package wp-fail2ban
  * @since   4.0.5
  */
-namespace org\lecklider\charles\wordpress\wp_fail2ban;
+
+namespace WP_fail2ban\Plugin;
 
 // @codeCoverageIgnoreStart
 
 if (!defined('WP_FAIL2BAN_VER')) {
-    define('WP_FAIL2BAN_VER', '5.3.4');
+    define('WP_FAIL2BAN_VER', '6.3.0');
+}
+if (!defined('WP_FAIL2BAN_VER_LABEL')) {
+    define('WP_FAIL2BAN_VER_LABEL', 'Manuel');
 }
 if (!defined('WP_FAIL2BAN_VER_SHORT')) {
-    define('WP_FAIL2BAN_VER_SHORT', '5');
+    define('WP_FAIL2BAN_VER_SHORT', '6');
 }
 if (!defined('WP_FAIL2BAN_VER_MEDIUM')) {
-    define('WP_FAIL2BAN_VER_MEDIUM', '5.3');
+    define('WP_FAIL2BAN_VER_MEDIUM', '6.3');
 }
 if (!defined('WP_FAIL2BAN_VER2')) {
-    define('WP_FAIL2BAN_VER2', '5.3');
+    define('WP_FAIL2BAN_VER2', '6.3');
 }
 if (!defined('WP_FAIL2BAN_VER_MAJOR')) {
-    define('WP_FAIL2BAN_VER_MAJOR', '5');
+    define('WP_FAIL2BAN_VER_MAJOR', '6');
 }
 if (!defined('WP_FAIL2BAN_VER_MINOR')) {
     define('WP_FAIL2BAN_VER_MINOR', '3');
 }
 if (!defined('WP_FAIL2BAN_VER_PATCH')) {
-    define('WP_FAIL2BAN_VER_PATCH', '4');
+    define('WP_FAIL2BAN_VER_PATCH', '0');
 }
 if (!defined('WP_FAIL2BAN_DIR')) {
     define('WP_FAIL2BAN_DIR', __DIR__);
@@ -43,4 +47,3 @@ if (!defined('WP_FAIL2BAN_NS')) {
 }
 
 // @codeCoverageIgnoreEnd
-

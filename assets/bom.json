@@ -1,0 +1,307 @@
+{
+    "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "version": 2,
+    "metadata": {
+        "tools": [
+            {
+                "name": "composer",
+                "version": "2.10.3"
+            },
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-php-composer",
+                "version": "v7.0.0",
+                "externalReferences": [
+                    {
+                        "type": "distribution",
+                        "url": "https://api.github.com/repos/CycloneDX/cyclonedx-php-composer/zipball/39706996613e0f01661421d23337c9cedb499f84",
+                        "comment": "dist reference: 39706996613e0f01661421d23337c9cedb499f84"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer.git",
+                        "comment": "source reference: 39706996613e0f01661421d23337c9cedb499f84"
+                    },
+                    {
+                        "type": "website",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer/#readme",
+                        "comment": "as detected from Composer manifest 'homepage'"
+                    },
+                    {
+                        "type": "issue-tracker",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer/issues",
+                        "comment": "as detected from Composer manifest 'support.issues'"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer/",
+                        "comment": "as detected from Composer manifest 'support.source'"
+                    }
+                ]
+            },
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-library",
+                "version": "v5.1.0",
+                "externalReferences": [
+                    {
+                        "type": "distribution",
+                        "url": "https://api.github.com/repos/CycloneDX/cyclonedx-php-library/zipball/67afe06a53fb28e5c80437b24474fd60cac4b29e",
+                        "comment": "dist reference: 67afe06a53fb28e5c80437b24474fd60cac4b29e"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library.git",
+                        "comment": "source reference: 67afe06a53fb28e5c80437b24474fd60cac4b29e"
+                    },
+                    {
+                        "type": "website",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library/#readme",
+                        "comment": "as detected from Composer manifest 'homepage'"
+                    },
+                    {
+                        "type": "documentation",
+                        "url": "https://cyclonedx-php-library.readthedocs.io",
+                        "comment": "as detected from Composer manifest 'support.docs'"
+                    },
+                    {
+                        "type": "issue-tracker",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library/issues",
+                        "comment": "as detected from Composer manifest 'support.issues'"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library/",
+                        "comment": "as detected from Composer manifest 'support.source'"
+                    }
+                ]
+            },
+            {
+                "name": "cyclonedx-editor-validator",
+                "vendor": "Festo SE & Co. KG",
+                "version": "1.0.2"
+            }
+        ],
+        "component": {
+            "bom-ref": "wp-fail2ban/wp-fail2ban-dev-master",
+            "type": "application",
+            "name": "wp-fail2ban",
+            "version": "6.3.0",
+            "group": "wp-fail2ban",
+            "author": "Charles Lecklider",
+            "purl": "pkg:composer/wp-fail2ban/wp-fail2ban@6.3.0",
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "a270068d4e2ec1fbf785c841805727284cc1181e"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "a270068d4e2ec1fbf785c841805727284cc1181e"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "wordpress-plugin"
+                }
+            ]
+        },
+        "timestamp": "2026-12-03T04:55:57+00:00"
+    },
+    "components": [
+        {
+            "bom-ref": "composer/installers-2.3.0.0",
+            "type": "library",
+            "name": "installers",
+            "version": "v2.3.0",
+            "group": "composer",
+            "description": "A multi-framework Composer library installer",
+            "author": "Kyle Robinson Young",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/composer/installers@v2.3.0",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                    "comment": "dist reference: 12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/composer/installers.git",
+                    "comment": "source reference: 12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                },
+                {
+                    "type": "website",
+                    "url": "https://composer.github.io/installers/",
+                    "comment": "as detected from Composer manifest 'homepage'"
+                },
+                {
+                    "type": "issue-tracker",
+                    "url": "https://github.com/composer/installers/issues",
+                    "comment": "as detected from Composer manifest 'support.issues'"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/composer/installers/tree/v2.3.0",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "composer-plugin"
+                }
+            ]
+        },
+        {
+            "bom-ref": "freemius/wordpress-sdk-2.13.5.0",
+            "type": "library",
+            "name": "wordpress-sdk",
+            "version": "2.13.5",
+            "group": "freemius",
+            "description": "Freemius WordPress SDK",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "GPL-3.0-only"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/freemius/wordpress-sdk@2.13.5",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/Freemius/wordpress-sdk/zipball/0875c4ee3c941572f44d60cb2a687c54295db3d7",
+                    "comment": "dist reference: 0875c4ee3c941572f44d60cb2a687c54295db3d7"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Freemius/wordpress-sdk.git",
+                    "comment": "source reference: 0875c4ee3c941572f44d60cb2a687c54295db3d7"
+                },
+                {
+                    "type": "website",
+                    "url": "https://freemius.com",
+                    "comment": "as detected from Composer manifest 'homepage'"
+                },
+                {
+                    "type": "issue-tracker",
+                    "url": "https://github.com/Freemius/wordpress-sdk/issues",
+                    "comment": "as detected from Composer manifest 'support.issues'"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Freemius/wordpress-sdk/tree/2.13.5",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "0875c4ee3c941572f44d60cb2a687c54295db3d7"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "0875c4ee3c941572f44d60cb2a687c54295db3d7"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "library"
+                }
+            ]
+        },
+        {
+            "bom-ref": "yahnis-elsts/plugin-update-checker-6.0.0.0",
+            "type": "library",
+            "name": "plugin-update-checker",
+            "version": "v6.0",
+            "group": "yahnis-elsts",
+            "description": "A custom update checker for WordPress plugins and themes. Useful if you can't host your plugin in the official WP repository but still want it to support automatic updates.",
+            "author": "Yahnis Elsts",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/yahnis-elsts/plugin-update-checker@v6.0",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/YahnisElsts/plugin-update-checker/zipball/bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d",
+                    "comment": "dist reference: bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/YahnisElsts/plugin-update-checker.git",
+                    "comment": "source reference: bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d"
+                },
+                {
+                    "type": "website",
+                    "url": "https://github.com/YahnisElsts/plugin-update-checker/",
+                    "comment": "as detected from Composer manifest 'homepage'"
+                },
+                {
+                    "type": "issue-tracker",
+                    "url": "https://github.com/YahnisElsts/plugin-update-checker/issues",
+                    "comment": "as detected from Composer manifest 'support.issues'"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/YahnisElsts/plugin-update-checker/tree/v6.0",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "library"
+                }
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "composer/installers-2.3.0.0"
+        },
+        {
+            "ref": "freemius/wordpress-sdk-2.13.5.0"
+        },
+        {
+            "ref": "yahnis-elsts/plugin-update-checker-6.0.0.0"
+        },
+        {
+            "ref": "wp-fail2ban/wp-fail2ban-dev-master",
+            "dependsOn": [
+                "composer/installers-2.3.0.0",
+                "freemius/wordpress-sdk-2.13.5.0",
+                "yahnis-elsts/plugin-update-checker-6.0.0.0"
+            ]
+        }
+    ],
+    "serialNumber": "urn:uuid:49978bc3-0391-4240-82d4-34c998cc2db5"
+}

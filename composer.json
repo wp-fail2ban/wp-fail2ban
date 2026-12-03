@@ -1,0 +1,50 @@
+{
+  "name": "wp-fail2ban/wp-fail2ban",
+  "description": "WordPress security through native fail2ban integration, enabling host-level firewall enforcement of application-level security events.",
+  "type": "wordpress-plugin",
+  "keywords": [
+    "wordpress",
+    "wordpress-plugin",
+    "wp-fail2ban",
+    "fail2ban",
+    "security",
+    "firewall",
+    "brute-force-protection",
+    "intrusion-prevention",
+    "syslog",
+    "journald",
+    "logging",
+    "xmlrpc",
+    "user-enumeration"
+  ],
+  "license": "GPL-3.0-only",
+  "homepage": "https://wp-fail2ban.com",
+  "authors": [
+    {
+      "name": "Charles Lecklider",
+      "email": "wordpress@invis.net",
+      "homepage": "https://invis.net/",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": ">=8.1.0",
+    "composer/installers": "^2.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "WP_fail2ban\\Plugin\\": "."
+    },
+    "classmap": [
+      "./compat"
+    ]
+  },
+  "extra": {
+    "installer-name": "wp-fail2ban"
+  }
+}
