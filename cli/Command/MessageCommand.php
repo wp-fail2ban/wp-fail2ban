@@ -15,7 +15,7 @@ use WP_fail2ban\Plugin\cli\Config\ConfigInterface;
 use WP_fail2ban\Plugin\cli\Support\BlogScope;
 use WP_fail2ban\Plugin\cli\Support\CliOutput;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * `wp fail2ban message` commands.

@@ -18,7 +18,7 @@ use WP_fail2ban\Plugin\admin\settings\cards\StatusCard;
 use WP_fail2ban\Plugin\admin\settings\TabQuickStart;
 use WP_fail2ban\Plugin\lib\ConfigQuickStart;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Resolve Quick Start cards and drive the same persistence the settings UI uses.

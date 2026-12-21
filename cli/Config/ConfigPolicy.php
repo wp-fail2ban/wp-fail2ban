@@ -12,7 +12,7 @@ namespace WP_fail2ban\Plugin\cli\Config;
 
 use WP_fail2ban\Plugin\lib\ConvertData;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Shared CLI config policy: name normalisation and schema validation.
@@ -95,16 +95,9 @@ final class ConfigPolicy
             return false;
         }
 
-        if (isset($row['pretty']) && is_string($row['pretty']) && false !== strpos($row['pretty'], 'intToSyslogFacilityName')) {
-            return true;
-        }
-
-        // 5.6 schema rows have no pretty callback. A facility field is the same row.
-        if (!isset($row['field']) || !is_array($row['field']) || [] === $row['field']) {
-            return false;
-        }
-
-        return 'facility' === $row['field'][count($row['field']) - 1];
+        return isset($row['pretty'])
+            && is_string($row['pretty'])
+            && false !== strpos($row['pretty'], 'intToSyslogFacilityName');
     }
 
     /**

@@ -28,7 +28,7 @@ class About
     /**
      * Require this product's shipped LogoBox when it is not already defined.
      *
-     * @since  6.4.0
+     * @since  6.3.1
      *
      * @return void
      */
@@ -53,7 +53,7 @@ class About
     /**
      * Enqueue this product's logo box stylesheet.
      *
-     * @since  6.4.0
+     * @since  6.3.1
      *
      * @return void
      */
@@ -70,6 +70,10 @@ class About
     /**
      * Output readme.txt to standard About format
      *
+     * Changelog entries are shown for the given version stem, through the
+     * most recent named release.
+     *
+     * @since  6.3.1    Stop after the most recent named release
      * @since  6.0.0    Moved to About class
      * @since  4.4.0    Add type hints, return type
      * @since  4.3.2.2
@@ -89,7 +93,7 @@ class About
         }
 
         if (is_array($rm)) {
-            $inChangelog = $inList = $inSubList = false;
+            $inChangelog = $inList = $inSubList = $stopAfterNamed = false;
             foreach ($rm as $line) {
                 if ('== Changelog ==' === $line) {
                     $inChangelog = true;
@@ -100,12 +104,23 @@ class About
                     if (1 === preg_match('/^= (.*) =$/', $line, $matches) &&
                         ('Develop' === $matches[1] || substr($matches[1], 0, strlen($ver)) === $ver))
                     {
+                        if ($stopAfterNamed) {
+                            if ($inList) {
+                                echo "</ul></dd>\n";
+                            }
+                            echo "</dl>\n";
+
+                            break;
+                        }
                         if ($inList) {
                             echo "</ul></dd>\n";
                         }
                         echo "<dt>{$matches[1]}</dt>\n";
                         echo "<dd><ul>\n";
                         $inList = true;
+                        if (1 === preg_match('/"[^"]+"/', $matches[1])) {
+                            $stopAfterNamed = true;
+                        }
 
                     } elseif (1 === preg_match('/^(\s*)\* (.*)$/', $line, $matches)) {
                         $li = $matches[2];
@@ -167,6 +182,8 @@ class About
                     set_site_transient('wp_fail2ban_extra_about', $rv['body'], DAY_IN_SECONDS);
 
                     $extra = $rv['body'];
+                } else {
+                    $extra = '';
                 }
             }
         }
@@ -568,7 +585,7 @@ HTML;
      * render their own copy. Pass any version/label in $args — this shim
      * does not inject them.
      *
-     * @since  6.4.0    Delegate to lib-logobox
+     * @since  6.3.1    Delegate to lib-logobox
      * @since  6.0.0    Accept LogoBox
      * @since  4.4.0    Add type hints, return type
      * @since  4.3.2.2

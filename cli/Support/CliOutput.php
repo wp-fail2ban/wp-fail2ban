@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace WP_fail2ban\Plugin\cli\Support;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * WP-CLI formatter helpers with TTY escaping.

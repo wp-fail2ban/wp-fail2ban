@@ -14,7 +14,7 @@ use WP_fail2ban\CLI\v1\ConflictException;
 use WP_fail2ban\CLI\v1\NotFoundException;
 use WP_fail2ban\CLI\v1\ValidationException;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Multisite blog selection for message list, events, and reports (plan sections 6, 7.2, 4, 5).

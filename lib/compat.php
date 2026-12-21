@@ -202,7 +202,7 @@ namespace org\lecklider\charles\wordpress\wp_fail2ban
          * @param  string       $page_title The text to be displayed in the title tags of the page when the menu
          *                                  is selected.
          * @param  string|null  $capability The capability required for this menu to be displayed to the user.
-         * @param  string       $menu_slug  The slug name to refer to this menu by. Should be unique for this menu
+         * @param  non-falsy-string       $menu_slug  The slug name to refer to this menu by. Should be unique for this menu
          *                                  and only include lowercase alphanumeric, dashes, and underscores characters
          *                                  to be compatible with sanitize_key().
          * @param  callable     $function   The function to be called to output the content for this page.

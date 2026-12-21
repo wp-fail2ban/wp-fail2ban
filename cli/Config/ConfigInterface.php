@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace WP_fail2ban\Plugin\cli\Config;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * CLI-facing Config surface. One implementing subclass per plugin Config class.

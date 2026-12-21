@@ -11,9 +11,9 @@ declare(strict_types=1);
 namespace WP_fail2ban\Plugin\cli\Config;
 
 use WP_fail2ban\CLI\v1\EditionException;
-use WP_fail2ban\Plugin\cli\Support\Runtime;
+use WP_fail2ban\Plugin\lib\ConvertData;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Shared resolve / validate / schema helpers for CLI Config subclasses.
@@ -234,21 +234,9 @@ trait CliConfigTrait
         }
 
         $raw = $this->getter($name, null, false);
-        $converters = [
-            'WP_fail2ban\\Plugin\\lib\\ConvertData',
-            'org\\lecklider\\charles\\wordpress\\wp_fail2ban\\premium\\Convert',
-        ];
-        foreach ($converters as $class) {
-            if (!Runtime::classExists($class) || !Runtime::methodExists($class, 'intToSyslogFacilityName')) {
-                continue;
-            }
-
-            /** @var callable(mixed): ?string $converter */
-            $converter = [$class, 'intToSyslogFacilityName'];
-            $converted = $converter($raw);
-            if (is_string($converted)) {
-                return $converted;
-            }
+        $converted = ConvertData::intToSyslogFacilityName($raw);
+        if (is_string($converted)) {
+            return $converted;
         }
 
         if (is_scalar($raw)) {

@@ -31,6 +31,13 @@ class Syslog
     protected Config $cfg;
 
     /**
+     * Inline-host callback registered by open()
+     *
+     * @since 6.3.1
+     */
+    protected ?\Closure $inlineHostFilter = null;
+
+    /**
      * Initialize
      *
      * @since  6.0.0
@@ -168,6 +175,58 @@ class Syslog
     }
 
     /**
+     * Get the syslog filter
+     * 
+     * 'no-ctrl' is the PHP default. If ini_get has been disabled this is the best we can do;
+     * any other choice is more likely to be wrong.
+     *
+     * @since  6.3.1
+     *
+     * @throws void
+     * @return string
+     */
+    protected function getSyslogFilter(): string
+    {
+        return match (true) {
+            !function_exists('ini_get') => 'no-ctrl',
+            false === ($filter = ini_get('syslog.filter')) => 'no-ctrl',
+            default => $filter,
+        };
+    }
+
+    /**
+     * Encode a message for syslog
+     * 
+     * Undo PHP's decision to split messages at \n.
+     * 
+     * @see RFC 5424
+     *
+     * @since  6.3.1
+     *
+     * @param  string  $msg
+     * @return string
+     */
+    protected function encodeMessage(string $msg): string
+    {
+        $filter = $this->getSyslogFilter();
+
+        switch ($filter) {
+            case 'raw': // They've asked for raw output
+                break;
+            default:
+            case 'all': // They want control characters unescaped, but we can't send \n in the message
+                $msg = str_replace("\n", ' ', $msg);
+                break;
+            case 'ascii': // They want ASCII output, but we can't send \n in the message
+            case 'no-ctrl': // PHP doesn't think these are control characters
+                $msg = str_replace("\n", "\\x0a", $msg);
+                break;
+        }
+
+        return $msg;
+    }
+
+    /**
      * Open
      *
      * @since  4.4.0    Add return type
@@ -197,18 +256,38 @@ class Syslog
          * @param int     $options   The options
          * @param int     $facility  The facility
          */
-        if (false === apply_filters('WP_fail2ban.lib.Syslog:open', true, $ident, $options, $facility)) {
-            return true;
+        if (true === apply_filters('WP_fail2ban.lib.Syslog:open', true, $ident, $options, $facility)) {
+            if (false === \openlog($ident, $options, $facility)) { // @phpstan-ignore-line
+                error_log('WPf2b: Cannot open syslog', 0);
+                return false;
+            }
         }
 
-        if (false === \openlog($ident, $options, $facility)) { // @phpstan-ignore-line
-            error_log('WPf2b: Cannot open syslog', 0);
-
-        } else {
-            return true;
+        if ($this->cfg->WP_FAIL2BAN_SYSLOG_INLINE_HOST) {
+            $this->removeInlineHostFilter();
+            $this->inlineHostFilter = function ($msg) use ($host) {
+                return $msg.' on '.$host;
+            };
+            add_filter('WP_fail2ban.lib.Syslog:write#extra', $this->inlineHostFilter, 1, 1);
         }
 
-        return false; // @codeCoverageIgnore @phpstan-ignore-line
+        return true; // @codeCoverageIgnore
+    }
+
+    /**
+     * Remove the inline-host callback registered by open()
+     *
+     * @since  6.3.1
+     *
+     * @throws void
+     * @return void
+     */
+    protected function removeInlineHostFilter(): void
+    {
+        if (null !== $this->inlineHostFilter) {
+            remove_filter('WP_fail2ban.lib.Syslog:write#extra', $this->inlineHostFilter, 1);
+            $this->inlineHostFilter = null;
+        }
     }
 
     /**
@@ -235,22 +314,27 @@ class Syslog
          * @param string|null      $remote_addr  The remote address
          */
         if (true === apply_filters('WP_fail2ban.lib.Syslog:write', true, $level, $msg, $remote_addr)) {
-            if ($this->cfg->WP_FAIL2BAN_SYSLOG_INLINE_HOST) {
-                $msg .= ' on '.$this->getHost();
-            }
+            /**
+             * Allows adding extra information to the message
+             * 
+             * @internal
+             * @since 6.3.1
+             * @param string  $msg          The message
+             */
+            $msg = apply_filters('WP_fail2ban.lib.Syslog:write#extra', $msg);
             $msg .= ' from ';
             $msg .= (is_null($remote_addr))
                         ? Core::getInstance()->remote_addr()
                         : $remote_addr;
+            $encoded_msg = $this->encodeMessage($msg);
 
-            $rv = \syslog($level, $msg);
+            $rv = \syslog($level, $encoded_msg);
             if (false === $rv) {
-                error_log("WPf2b: Cannot write to syslog: '{$msg}'", 0);
+                error_log("WPf2b: Cannot write to syslog: '{$encoded_msg}'", 0);
             }
         } else {
             $rv = true;
         }
-
 
         $this->updateLastMessages($level, $msg);
 
@@ -260,6 +344,7 @@ class Syslog
     /**
      * Close
      *
+     * @since  6.3.1    Remove the inline-host filter
      * @since  4.4.0    Add return type
      * @since  4.3.4.0
      *
@@ -268,6 +353,8 @@ class Syslog
      */
     public function close(): bool
     {
+        $this->removeInlineHostFilter();
+        
         /**
          * Allows short-circuiting the syslog close
          * 

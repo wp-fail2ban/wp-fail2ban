@@ -12,7 +12,7 @@ namespace WP_fail2ban\Plugin\cli\Support;
 
 use WP_fail2ban\CLI\v1\ValidationException;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Plaintext boolean tokens for boolval schema settings (plan section 3.2).

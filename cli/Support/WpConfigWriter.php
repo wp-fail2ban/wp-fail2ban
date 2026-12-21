@@ -15,7 +15,7 @@ use WP_fail2ban\Plugin\cli\Config\ConfigInterface;
 use WP_fail2ban\Plugin\cli\Config\ConstantOnlyDefines;
 use WP_fail2ban\Plugin\cli\Config\InvalidConfigValueException;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Delegate constant writes to `wp config set --raw` in a child process.

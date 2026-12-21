@@ -15,7 +15,7 @@ use WP_fail2ban\Plugin\cli\Support\PluginInactiveException;
 use WP_fail2ban\Plugin\cli\Support\PluginIncompatibleException;
 use WP_fail2ban\Plugin\cli\Support\Runtime;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Selects the CLI Config subclass for the loaded plugin edition.
@@ -39,16 +39,13 @@ final class ConfigFactory
             throw new PluginInactiveException('WP fail2ban is not active.');
         }
 
-        switch ($parent) {
-            case PluginEdition::NS_CONFIG_PREMIUM_6X:
-                return new \WP_fail2ban\Plugin\premium\cli\Config\PremiumConfig();
-            case PluginEdition::NS_CONFIG_6X:
-            case PluginEdition::NS_CONFIG_5X:
-                return new FreeConfig();
-            default:
-                throw new PluginIncompatibleException(
-                    sprintf('Unsupported Config class: %s', $parent)
-                );
+
+        if (PluginEdition::NS_CONFIG_6X === $parent) {
+            return new FreeConfig();
         }
+
+        throw new PluginIncompatibleException(
+            sprintf('Unsupported Config class: %s', $parent)
+        );
     }
 }

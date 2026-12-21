@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace WP_fail2ban\Plugin\cli\Config;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Settings that exist only as PHP constants (never in Config::CONFIG).

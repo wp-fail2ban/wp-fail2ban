@@ -12,7 +12,7 @@ namespace WP_fail2ban\Plugin\cli\Support;
 
 use WP_fail2ban\Plugin\cli\Config\ConfigInterface;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * Run Site Health diagnostics without SiteHealth::get_tests().
@@ -39,9 +39,7 @@ defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
 final class SiteHealthCheck
 {
     public const NS_SITE_HEALTH = 'WP_fail2ban\\Plugin\\lib\\SiteHealth';
-    public const NS_SITE_HEALTH_PREMIUM = 'WP_fail2ban\\Plugin\\premium\\lib\\SiteHealth';
     public const NS_QUICK_START = 'WP_fail2ban\\Plugin\\lib\\QuickStart';
-    public const NS_SITE_HEALTH_55 = 'org\\lecklider\\charles\\wordpress\\wp_fail2ban\\SiteHealth';
 
     public const TEST_DEPRECATED_LOG_COMMENTS_EXTRA = 'WP_fail2ban\\Plugin\\lib\\SiteHealth\\TestDeprecatedLogCommentsExtra';
     public const TEST_DEPRECATED_COMMENTS_EXTRA_LOG = 'WP_fail2ban\\Plugin\\lib\\SiteHealth\\TestDeprecatedCommentsExtraLog';
@@ -50,10 +48,6 @@ final class SiteHealthCheck
     public const TEST_FILTER_MODIFIED = 'WP_fail2ban\\Plugin\\lib\\SiteHealth\\TestFilterModified';
     public const TEST_FILTER_MISSING = 'WP_fail2ban\\Plugin\\lib\\SiteHealth\\TestFilterMissing';
     public const TEST_QUICKSTART_FAILURES = 'WP_fail2ban\\Plugin\\lib\\SiteHealth\\TestQuickStartFailures';
-    public const TEST_CLOUDFLARE_IP_LIST = 'WP_fail2ban\\Plugin\\premium\\lib\\SiteHealth\\TestCloudflareIpList';
-    public const TEST_DATABASE_LOOKUP_TABLE = 'WP_fail2ban\\Plugin\\premium\\lib\\SiteHealth\\TestDatabaseLookupTable';
-    public const TEST_HONEYPOT_HARDCODED = 'WP_fail2ban\\Plugin\\premium\\lib\\SiteHealth\\TestHoneypotHardcodedPaths';
-    public const TEST_HONEYPOT_GENERATED = 'WP_fail2ban\\Plugin\\premium\\lib\\SiteHealth\\TestHoneypotGeneratedPaths';
 
     /** @var ConfigInterface */
     private $config;
@@ -187,10 +181,6 @@ final class SiteHealthCheck
             return $this->collectModernResults();
         }
 
-        if (Runtime::classExists(self::NS_SITE_HEALTH_55) && Runtime::methodExists(self::NS_SITE_HEALTH_55, 'get_instance')) {
-            return $this->collectLegacyFreeResults();
-        }
-
         throw new PluginApiMissingException(
             'Site Health diagnostics are not available on this WP fail2ban build.'
         );
@@ -238,43 +228,10 @@ final class SiteHealthCheck
             $this->appendModernTest($raw, $instance, self::TEST_QUICKSTART_FAILURES);
         }
 
-        if ('premium' === $this->edition['edition']) {
-            $this->appendPremiumModernResults($raw);
-        }
 
         return $raw;
     }
 
-    /**
-     * @param list<mixed> $raw
-     */
-    private function appendPremiumModernResults(array &$raw): void
-    {
-        $premiumClass = self::NS_SITE_HEALTH_PREMIUM;
-        if (!Runtime::classExists($premiumClass) || !Runtime::methodExists($premiumClass, 'get_instance')) {
-            return;
-        }
-
-        /** @var callable(): object $factory */
-        $factory = [$premiumClass, 'get_instance'];
-        $instance = $factory();
-        if (!is_object($instance) || !Runtime::methodExists($instance, 'runTest')) {
-            return;
-        }
-
-        if ($this->configTruthy('WP_FAIL2BAN_EX_PROXY_CLOUDFLARE')) {
-            $this->appendModernTest($raw, $instance, self::TEST_CLOUDFLARE_IP_LIST);
-        }
-
-        $this->appendModernTest($raw, $instance, self::TEST_DATABASE_LOOKUP_TABLE);
-
-        if ($this->configTruthy('WP_FAIL2BAN_EX_HONEYPOT') && $this->configTruthy('WP_FAIL2BAN_EX_HONEYPOT_ROBOTSTXT')) {
-            if (!$this->configTruthy('WP_FAIL2BAN_SITE_HEALTH_SKIP_HONEYPOT')) {
-                $this->appendModernTest($raw, $instance, self::TEST_HONEYPOT_HARDCODED);
-            }
-            $this->appendModernTest($raw, $instance, self::TEST_HONEYPOT_GENERATED);
-        }
-    }
 
     /**
      * @param list<mixed> $raw
@@ -295,66 +252,6 @@ final class SiteHealthCheck
         /** @var callable(object): mixed $run */
         $run = [$instance, 'runTest'];
         $result = $run($test);
-        if (false === $result || null === $result) {
-            return;
-        }
-        $raw[] = $result;
-    }
-
-    /**
-     * Free 5.5 Site Health uses instance methods, not Test* classes.
-     *
-     * @return list<mixed>
-     */
-    private function collectLegacyFreeResults(): array
-    {
-        $siteHealth = self::NS_SITE_HEALTH_55;
-        /** @var callable(): object $factory */
-        $factory = [$siteHealth, 'get_instance'];
-        $instance = $factory();
-        if (!is_object($instance)) {
-            return [];
-        }
-
-        $raw = [];
-
-        if (defined('WP_FAIL2BAN_LOG_COMMENTS_EXTRA') && Runtime::methodExists($instance, 'get_test_log_comments_extra_deprecated')) {
-            $this->appendLegacyMethod($raw, $instance, 'get_test_log_comments_extra_deprecated');
-        }
-        if (defined('WP_FAIL2BAN_COMMENTS_EXTRA_LOG') && Runtime::methodExists($instance, 'get_test_comments_extra_log_deprecated')) {
-            $this->appendLegacyMethod($raw, $instance, 'get_test_comments_extra_log_deprecated');
-        }
-
-        if ($this->canCheckFail2banRunning($siteHealth) && Runtime::methodExists($instance, 'get_test_fail2ban_running')) {
-            $this->appendLegacyMethod($raw, $instance, 'get_test_fail2ban_running');
-        }
-
-        if (!$this->shouldSkipFilters($siteHealth)) {
-            if (Runtime::methodExists($instance, 'get_test_filter_obsolete')) {
-                $this->appendLegacyMethod($raw, $instance, 'get_test_filter_obsolete');
-            }
-            if (null !== $this->getFail2banPath($siteHealth, 'filter.d')) {
-                if (Runtime::methodExists($instance, 'get_test_filter_modified')) {
-                    $this->appendLegacyMethod($raw, $instance, 'get_test_filter_modified');
-                }
-                if (Runtime::methodExists($instance, 'get_test_filter_missing')) {
-                    $this->appendLegacyMethod($raw, $instance, 'get_test_filter_missing');
-                }
-            }
-        }
-
-        return $raw;
-    }
-
-    /**
-     * @param list<mixed> $raw
-     * @param object      $instance
-     */
-    private function appendLegacyMethod(array &$raw, $instance, string $method): void
-    {
-        /** @var callable(): mixed $call */
-        $call = [$instance, $method];
-        $result = $call();
         if (false === $result || null === $result) {
             return;
         }
@@ -405,13 +302,5 @@ final class SiteHealthCheck
         /** @var callable(): bool $call */
         $call = [$class, 'hasFailures'];
         return $call();
-    }
-
-    /**
-     * @param non-empty-string $define
-     */
-    private function configTruthy(string $define): bool
-    {
-        return (bool) $this->config->getter($define, null, false);
     }
 }

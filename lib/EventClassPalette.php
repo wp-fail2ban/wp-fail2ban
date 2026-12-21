@@ -8,7 +8,7 @@
  * @since     6.0.0
  * @author    Charles Lecklider <wordpress@invis.net>
  * @copyright 2025- Charles Lecklider
- * @version   6.3.0
+ * @version   6.3.1
  */        
 namespace WP_fail2ban\Plugin\lib;
 

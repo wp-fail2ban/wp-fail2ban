@@ -24,7 +24,7 @@ use WP_fail2ban\Plugin\cli\Support\PluginEdition;
 use WP_fail2ban\Plugin\cli\Support\TerminalEscaper;
 use WP_fail2ban\Plugin\cli\Support\WpConfigWriter;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * `wp fail2ban config` commands.

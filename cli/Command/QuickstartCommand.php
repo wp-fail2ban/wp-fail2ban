@@ -15,7 +15,7 @@ use WP_fail2ban\Plugin\cli\Support\CliOutput;
 use WP_fail2ban\Plugin\cli\Support\PluginEdition;
 use WP_fail2ban\Plugin\cli\Support\QuickStartCards;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
 
 /**
  * `wp fail2ban quickstart`.

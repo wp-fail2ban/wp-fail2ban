@@ -84,9 +84,9 @@ final class PluginData
 
     /**
      * @since  6.0.0
-     * @template K of key-of<RegisteredPluginType>|'messages'
+     * @template K of key-of<RegisteredPluginType>
      * @param  K  $name  The name of the property.
-     * @return RegisteredPluginType[K]|list<PluginMessageData>  The value of the property.
+     * @return (K is 'messages' ? list<PluginMessageData> : RegisteredPluginType[K])  The value of the property.
      */
     public function __get(string $name): mixed
     {

@@ -2,11 +2,10 @@
 /**
  * Register CLI commands
  *
- * Loaded only from that callback. A second copy can be on this request at
- * the same time: 5.6 with 6.3, Canonical with Premium, or the package stub
- * with a plugin. Premium turns the other copy off on start; that still
- * leaves this request. Skip a class that is already declared, and skip a
- * parent or child WP-CLI already has, so `add_command` does not fatal.
+ * Loaded only from that callback. Canonical and Premium can be on this
+ * request at the same time. Premium turns the other copy off on start; that
+ * still leaves this request. Skip a class that is already declared, and skip
+ * a parent or child WP-CLI already has, so `add_command` does not fatal.
  *
  * @package wp-fail2ban/cli
  * @since   6.3.0
@@ -16,7 +15,13 @@ declare(strict_types=1);
 
 namespace WP_fail2ban\Plugin\cli;
 
-defined('ABSPATH') or defined('WP_CLI') or exit; // @codeCoverageIgnore
+defined('WP_CLI') or exit; // @codeCoverageIgnore
+
+// Plugin CLI classes extend the v1 types from the WP-CLI package. Requiring
+// them when that package is not loaded fatals every WP-CLI request.
+if (!class_exists('WP_fail2ban\\CLI\\v1\\UnknownNameException')) {
+    return;
+}
 
 /**
  * @param class-string|string $name
@@ -99,8 +104,7 @@ $wp_fail2ban_cli_registered = static function (string $name): bool {
  * Register `$name` unless WP-CLI already has it.
  *
  * A parent that is already a concrete command cannot take a child:
- * `add_command` throws. Two copies, or the package stub and a plugin,
- * must leave the existing name in place.
+ * `add_command` throws. A second copy must leave the existing name in place.
  *
  * @param class-string|object $callable
  */

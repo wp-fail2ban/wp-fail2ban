@@ -88,18 +88,18 @@
             "bom-ref": "wp-fail2ban/wp-fail2ban-dev-master",
             "type": "application",
             "name": "wp-fail2ban",
-            "version": "6.3.0",
+            "version": "6.3.1",
             "group": "wp-fail2ban",
             "author": "Charles Lecklider",
-            "purl": "pkg:composer/wp-fail2ban/wp-fail2ban@6.3.0",
+            "purl": "pkg:composer/wp-fail2ban/wp-fail2ban@6.3.1",
             "properties": [
                 {
                     "name": "cdx:composer:package:distReference",
-                    "value": "a270068d4e2ec1fbf785c841805727284cc1181e"
+                    "value": "1a8f4fb3ca677dec6cbaa3e3faff66fde3d36619"
                 },
                 {
                     "name": "cdx:composer:package:sourceReference",
-                    "value": "a270068d4e2ec1fbf785c841805727284cc1181e"
+                    "value": "1a8f4fb3ca677dec6cbaa3e3faff66fde3d36619"
                 },
                 {
                     "name": "cdx:composer:package:type",
@@ -107,14 +107,14 @@
                 }
             ]
         },
-        "timestamp": "2026-12-03T04:55:57+00:00"
+        "timestamp": "2026-12-19T18:00:58+00:00"
     },
     "components": [
         {
-            "bom-ref": "composer/installers-2.3.0.0",
+            "bom-ref": "composer/installers-2.4.0.0",
             "type": "library",
             "name": "installers",
-            "version": "v2.3.0",
+            "version": "v2.4.0",
             "group": "composer",
             "description": "A multi-framework Composer library installer",
             "author": "Kyle Robinson Young",
@@ -125,22 +125,17 @@
                     }
                 }
             ],
-            "purl": "pkg:composer/composer/installers@v2.3.0",
+            "purl": "pkg:composer/composer/installers@v2.4.0",
             "externalReferences": [
                 {
                     "type": "distribution",
-                    "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                    "comment": "dist reference: 12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                    "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                    "comment": "dist reference: d4ed731e9e1a7c13de31273d536a718f3dffcb16"
                 },
                 {
                     "type": "vcs",
                     "url": "https://github.com/composer/installers.git",
-                    "comment": "source reference: 12fb2dfe5e16183de69e784a7b84046c43d97e8e"
-                },
-                {
-                    "type": "website",
-                    "url": "https://composer.github.io/installers/",
-                    "comment": "as detected from Composer manifest 'homepage'"
+                    "comment": "source reference: d4ed731e9e1a7c13de31273d536a718f3dffcb16"
                 },
                 {
                     "type": "issue-tracker",
@@ -149,18 +144,18 @@
                 },
                 {
                     "type": "vcs",
-                    "url": "https://github.com/composer/installers/tree/v2.3.0",
+                    "url": "https://github.com/composer/installers/tree/v2.4.0",
                     "comment": "as detected from Composer manifest 'support.source'"
                 }
             ],
             "properties": [
                 {
                     "name": "cdx:composer:package:distReference",
-                    "value": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                    "value": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
                 },
                 {
                     "name": "cdx:composer:package:sourceReference",
-                    "value": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                    "value": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
                 },
                 {
                     "name": "cdx:composer:package:type",
@@ -286,7 +281,7 @@
     ],
     "dependencies": [
         {
-            "ref": "composer/installers-2.3.0.0"
+            "ref": "composer/installers-2.4.0.0"
         },
         {
             "ref": "freemius/wordpress-sdk-2.13.5.0"
@@ -297,11 +292,11 @@
         {
             "ref": "wp-fail2ban/wp-fail2ban-dev-master",
             "dependsOn": [
-                "composer/installers-2.3.0.0",
+                "composer/installers-2.4.0.0",
                 "freemius/wordpress-sdk-2.13.5.0",
                 "yahnis-elsts/plugin-update-checker-6.0.0.0"
             ]
         }
     ],
-    "serialNumber": "urn:uuid:49978bc3-0391-4240-82d4-34c998cc2db5"
+    "serialNumber": "urn:uuid:b48e9bbb-d2c9-4668-bd98-ce4b14a5b670"
 }

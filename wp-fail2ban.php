@@ -4,7 +4,7 @@
  * Plugin URI: https://wp-fail2ban.com/
  * Description: WP fail2ban logs WordPress security events for fail2ban, enabling firewall protection against brute-force attacks, user enumeration, and other abuse.
  * Text Domain: wp-fail2ban
- * Version: 6.3.0
+ * Version: 6.3.1
  * Author: Charles Lecklider
  * Author URI: https://invis.net/
  * License: GPLv3

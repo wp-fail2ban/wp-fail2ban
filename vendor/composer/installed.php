@@ -3,7 +3,7 @@
         'name' => 'wp-fail2ban/wp-fail2ban',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'a270068d4e2ec1fbf785c841805727284cc1181e',
+        'reference' => '1a8f4fb3ca677dec6cbaa3e3faff66fde3d36619',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'composer/installers' => array(
-            'pretty_version' => 'v2.3.0',
-            'version' => '2.3.0.0',
-            'reference' => '12fb2dfe5e16183de69e784a7b84046c43d97e8e',
+            'pretty_version' => 'v2.4.0',
+            'version' => '2.4.0.0',
+            'reference' => 'd4ed731e9e1a7c13de31273d536a718f3dffcb16',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/./installers',
             'aliases' => array(),
@@ -49,7 +49,7 @@
         'wp-fail2ban/wp-fail2ban' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'a270068d4e2ec1fbf785c841805727284cc1181e',
+            'reference' => '1a8f4fb3ca677dec6cbaa3e3faff66fde3d36619',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

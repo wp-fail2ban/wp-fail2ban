@@ -5,7 +5,7 @@
  * @package wp-fail2ban
  * @since   5.0.0
  *
- * Auto-generated: 2026-12-03T04:53:21+00:00
+ * Auto-generated: 2026-12-19T17:57:37+00:00
  */
 namespace    WP_fail2ban\Plugin\lib\SiteHealth;
 
@@ -213,6 +213,18 @@ abstract class AbstractHashes
   '2df0f9d946980acc631a1cde19a916ca0e66a56b' => 
   array (
     'extra' => '5.4.1',
+  ),
+  'cdb7a7448f2b2c455dbb387d3f84246bfa59d64f' => 
+  array (
+    'hard' => '6.3.0',
+  ),
+  '9e2976e4fd8818766a6530b6a92d1b6d9cfe16b4' => 
+  array (
+    'soft' => '6.3.0',
+  ),
+  '0eb1ad5fd890aaa238ffd28beb53e29bb487c8c0' => 
+  array (
+    'extra' => '6.3.0',
   ),
   '577bba627384b5f6729fd87d856717df240fb0b8' => 
   array (
